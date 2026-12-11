@@ -81,12 +81,12 @@ def plot(d):
     ax.loglog([r['ext']['e'] for r in recs], [r['ext']['P1'] for r in recs], 'o', mfc=PALETTE[0], mec=PALETTE[0], ms=4.5,
               label=r'FENE (BD): true $\eta_{P1}$')
     ax.loglog([r['shear']['eps'] for r in recs], [r['shear']['P1'] for r in recs], '*', mfc='none', mec=PALETTE[1], ms=7.5,
-              mew=1.0, label=r'FENE (BD): composite $\eta_{[P1]}$')
+              mew=1.0, label=r'FENE (BD): composite function $\eta_{[P1]}$')
     ax.set_xlabel(r'$\dot\epsilon\lambda_H$,  $\dot\epsilon_{\rm eff}\lambda_H$')
     ax.set_ylabel(r'$\eta_{P1}/nkT\lambda_H$')
     ax.legend(loc='upper left')
     ax.set_xlim(0.1, 10)
-    ax.set_ylim(3, 200)
+    ax.set_ylim(3, 600)                                   # head-room for the legend
     ax.xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
     panel_label(ax, '(b)', 'lower right')
     fig.savefig(f'{FIGS}/fig5_fene.pdf')
@@ -102,8 +102,8 @@ def check(d):
     hi = [ratio[('curve', 50.0, g)] for g in (10.0, 20.0, 30.0, 50.0, 100.0)]
     ck.add('BD: smallest ratio for Wi >= 10 (43%)', '0.43', min(hi))
     ck.add('BD: largest ratio for Wi >= 10 (47%)', '0.47', max(hi))
-    for g in (0.5, 1.0):
-        ck.add(f'BD: ratio at Wi = {g:g} within 1%', '1.00', ratio[('curve', 50.0, g)], tol=0.01)
+    for g, q in ((0.5, '1.002'), (1.0, '0.990')):                     # single tabulated run, Table V
+        ck.add(f'BD: ratio at Wi = {g:g} (tabulated run)', q, ratio[('curve', 50.0, g)])
     ck.add('BD: Wi = 10, halved time step', '0.467', ratio[('conv-dt', 50.0, 10.0)], tol=0.0015)
     ck.add('BD: Wi = 10, other seed', '0.467', ratio[('conv-seed', 50.0, 10.0)], tol=0.0015)
     ck.add('BD: b = 20', '0.48', ratio[('b', 20.0, 10.0)])

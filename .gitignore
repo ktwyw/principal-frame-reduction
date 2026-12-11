@@ -5,3 +5,14 @@ __pycache__/
 # run logs, except the stored verification logs
 *.log
 !verification/**/*.log
+# the manuscript is not part of this repository
+paperA*.tex
+*_marked.tex
+*_supplementary.tex
+cover_letter*
+*.bib
+*.cls
+*.bst
+*.rtx
+*.sty
+*.docx

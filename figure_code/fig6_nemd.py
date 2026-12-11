@@ -92,12 +92,12 @@ def composite_curves(d):
 def plot(curves):
     import matplotlib.ticker
     plt = setup_matplotlib()
-    fig, axs = plt.subplots(1, 2, figsize=(6.8, 2.8), constrained_layout=True)
+    fig, axs = plt.subplots(1, 2, figsize=(6.8, 3.25), constrained_layout=True)
     for ax, d, tag, xl, yl in [(axs[0], D50, '(a) $N=50$', (8e-5, 0.12), (60, 2000)), (axs[1], D20, '(b) $N=20$', (2.5e-4, 0.16), (25, 700))]:
         c = curves[d['N']]
         ax.loglog(d['eps'], d['eta1V'], 'o', mfc=PALETTE[0], mec=PALETTE[0], ms=4, label=r'NEMD $\eta_{P1}$, constant volume')
         ax.loglog(d['eps'], d['eta1P'], 'o', mfc='none', mec=PALETTE[0], ms=4, mew=0.9, label=r'NEMD $\eta_{P1}$, constant $P_{zz}$')
-        ax.loglog(c['eeff'], c['comp'], '*', mfc='none', mec=PALETTE[1], ms=7.5, mew=1.0, label=r'composite $\eta_{[P1]}$ from NEMD shear data')
+        ax.loglog(c['eeff'], c['comp'], '*', mfc='none', mec=PALETTE[1], ms=7.5, mew=1.0, label=r'composite function $\eta_{[P1]}$ from NEMD shear data')
         ax.loglog(c['rouse_w'], c['rouse'], color=INK, ls='--', lw=1.0, label='Maxwell modes with Rouse spectrum')
         ax.axhline(4 * d['eta0'], color=MUTE, ls=':', lw=0.7)
         ax.axvline(0.5 / c['tau1'], color=MUTE, ls=':', lw=0.7)
@@ -105,11 +105,11 @@ def plot(curves):
         ax.set_ylim(*yl)
         ax.set_xlabel(r'$\dot\epsilon$, $\dot\epsilon_{\rm eff}$  [reduced units]')
         ax.set_ylabel(r'$\eta_{P1}$  [reduced units]')
-        panel_label(ax, tag)
+        panel_label(ax, tag, 'upper right')           # clear of the Rouse curve and the 1/2tau_1 line
         ax.text(xl[0] * 1.15, 4 * d['eta0'] * 0.86, r'$4\eta_0$', fontsize=7, color=MUTE, va='top')
         ax.text(0.5 / c['tau1'] * 1.08, yl[0] * 1.12, r'$1/2\tau_1$', fontsize=7, color=MUTE)
         ax.yaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
-    axs[1].legend(loc='upper right', fontsize=6.5)
+    fig.legend(*axs[1].get_legend_handles_labels(), loc='outside lower center', ncol=2, fontsize=6.8, frameon=False)  # revision: legend clear of data
     fig.savefig(f'{FIGS}/fig6_nemd.pdf')
     plt.close(fig)
 

@@ -1,8 +1,9 @@
 cff-version: 1.2.0
 message: "If you use this code or data, please cite the article and this repository."
 title: "Principal-frame reduction of steady viscoelastic flows: code and data"
-version: 1.0.0
-date-released: 2026-10-11
+version: 1.1.0
+date-released: 2026-12-11
+repository-code: "https://github.com/ktwyw/principal-frame-reduction"
 license: MIT
 authors:
   - family-names: Wang
@@ -21,3 +22,4 @@ preferred-citation:
   journal: "Journal of Rheology"
   year: 2026
   status: submitted
+  notes: "Revised version submitted in December 2026. Volume, pages and DOI to be added on publication."

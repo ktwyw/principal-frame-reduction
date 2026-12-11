@@ -37,6 +37,7 @@ Each script also runs on its own, e.g. `python3 fig3_spectra.py`. Add `--plot` t
 | `fig5_fene.py` | **Fig. 5**: FENE-P (computed) against FENE Brownian dynamics (stored in `data/fene_bd_records.json`; regenerate with `--recompute`). | 1 min |
 | `fig6_nemd.py` | **Fig. 6 and Table 4**: the NEMD data of Daivis, Matin and Todd (2003, 2007), the composite built from them, and Maxwell modes with the Rouse spectrum. | seconds |
 | `fig7_pib.py` | **Fig. 7**: polyisobutylene solution. Relaxation spectra, composite with solvent subtraction, multimode PTT and Giesekus fits, single-mode Rolie-Poly. Needs the public data file. | 5 min |
+| `highlight_image.py` | **Highlight (table-of-contents) image** for the journal: steady simple shear and planar extension of a UCM fluid (closed forms; the extension aligned with the principal axes of the shear stress, at the effective rate), whose stress ellipses are identical, over the Fig. 1(a) collapse redrawn from `data/fig1.json` (nothing recomputed). Writes `figures/highlight_image.tif`, 8.0139 in × 6.2739 in at 300 dpi (2404 × 1882 px), as the journal requires. | seconds |
 | `run_all.py` | Runs everything and writes `CHECKS.md`. | |
 
 ## Data sources

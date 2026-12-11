@@ -26,7 +26,7 @@ def compute():
         m = make()
         rec = {'planar': [], 'flows': {}}
         # independent reference: steady planar extension from rest
-        for e in np.logspace(-2, 1.3, 50):
+        for e in np.logspace(-2, 2.4, 60):                 # covers every projected point (d1 tau up to about 170)
             s = m['stress'](steady_state(m, L_ext(e), T=2000 if e < 0.2 else 4000))
             rec['planar'].append([e, *planar_viscosities(s, e)])
         # planar flows of different type, projected onto the stress eigenframe
@@ -55,8 +55,8 @@ def compute():
 
 def plot(d):
     plt = setup_matplotlib()
-    names = {'0.0': r'simple shear ($\alpha=0$)', '0.3': r'mixed, $\alpha=0.3$', '-0.3': r'elliptic, $\alpha=-0.3$',
-             '1.0': r'$\alpha=1$ (pure extension)'}
+    names = {'0.0': r'simple shear, $\alpha=0$', '0.3': r'mixed, $\alpha=0.3$', '-0.3': r'elliptic, $\alpha=-0.3$',
+             '1.0': r'pure extension, $\alpha=1$'}
     marker = {'0.0': 'o', '0.3': 's', '-0.3': '^', '1.0': 'D'}
     fig, axs = plt.subplots(1, 2, figsize=(6.8, 2.75), constrained_layout=True)
     for ax, (mname, rec), tag in zip(axs, d.items(), ['(a)', '(b)']):
@@ -69,7 +69,7 @@ def plot(d):
             ax.loglog(p[:, 1], p[:, 3], marker[al], ms=4.2, mfc='none', mec=c, mew=1.0)
         ax.set_xlabel(r'$d_1\tau$  (true rate $\dot\epsilon\tau$ for the lines)')
         ax.set_ylabel(r'$(\sigma_+-\sigma_-)/d_1\eta_0$,  $(\sigma_3-\sigma_-)/d_1\eta_0$')
-        ax.set_xlim(8e-3, 30)
+        ax.set_xlim(8e-3, 300)
         panel_label(ax, f'{tag} {mname}')
     axs[0].legend(loc='lower left', handlelength=1.8)
     fig.savefig(f'{FIGS}/fig1_collapse.pdf')

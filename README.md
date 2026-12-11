@@ -4,6 +4,8 @@ This repository holds the code and data for
 
 > Y. Wang, *Principal-frame reduction of steady viscoelastic flows: generalizing the equivalence of shear and planar extension*, submitted to the Journal of Rheology (2026).
 
+Release `v1.0.0` (October 2026) matches the submitted version; release `v1.1.0` (December 2026) matches the revised version.
+
 The paper builds on the composite proposed by N. King and G. H. McKinley, Phys. Rev. Lett. **137**, 144003 (2026). Their composite projects steady-shear data onto the principal axes of the stress to estimate the planar extensional viscosity.
 
 The repository contains:
@@ -12,6 +14,8 @@ The repository contains:
 - the symbolic and numerical checks behind every derivation;
 - two independent re-derivations of the analytical results.
 
+**Revised version (November-December 2026).** The scripts and data added for the revised version are in `revision/`; see `revision/README.md`, which also lists the corrections made in December 2026 after an independent audit of this repository (one cutoff for the normal-stress data of the polyisobutylene solution, multimode fits without clipping, an exact initial condition in `derivations/oq_bound.py`, and consistent colours in the figures). A further independent re-check of the derivations and principal numbers, with separately written code, is in `revision/recheck/` (run `revision/recheck/run_all.sh`; log in `revision/recheck/recheck_log.txt`).
+
 ## Quick start
 
 ```
@@ -19,15 +23,24 @@ pip install -r requirements.txt
 
 cd figure_code
 python3 run_all.py ../data/external/pib/PIB_freqsweep_flowcurve.xlsx   # Figs. 1-7, about 10-20 min
-cat CHECKS.md                                                           # 124 numbers quoted in the paper, recomputed
+cat CHECKS.md                                                           # 125 numbers quoted in the paper, recomputed
 
 cd ../tables
-python3 make_tables.py        # Tables 2-6, compared line by line with the manuscript
+python3 make_tables.py        # Tables 2-6 of the submitted version, compared line by line with tables/manuscript/
 python3 class_table.py        # Table 1 (about 10 min; needs extend.json, written by extend.py)
 
 cd ../derivations
 sh run_all.sh                 # every derivation and check script, about 1 h
+
+cd ../revision                # revised version; see revision/README.md
+./run_all.sh                  # all scripts except the Brownian-dynamics replicas, about 3 min
+./run_all.sh --with-bd        # the same plus the BD replicas of Table V (about 5-6 core-hours)
+sh recheck/run_all.sh         # independent re-check, about 30-40 min
 ```
+
+The Brownian dynamics behind Fig. 5 and Tables V-VI are stored, not re-run, by default:
+`python3 figure_code/fene_bd.py run figure_code/data/fene_bd_records.json` (Fig. 5, Table V; a few core-hours) and
+`python3 tables/fene_bd3.py` (Table VI, about 30 min) regenerate them. All runs are seeded.
 
 The code was tested with Python 3.13, numpy 2.5, scipy 1.18, sympy 1.14, mpmath 1.3, matplotlib 3.11 and openpyxl 3.1. Any reasonably recent versions should work.
 
@@ -53,6 +66,7 @@ The code was tested with Python 3.13, numpy 2.5, scipy 1.18, sympy 1.14, mpmath 
 | Fig. 5 and Table 5, FENE dumbbells without closure | `figure_code/fene_bd.py`, `fig5_fene.py`, `tables/make_tables.py` | `figure_code/data/fene_bd_records.json` |
 | Fig. 6 and Table 4, NEMD data of Daivis, Matin & Todd | `figure_code/fig6_nemd.py`, `tables/make_tables.py` | `fig6.json` |
 | Fig. 7, polyisobutylene solution | `figure_code/fig7_pib.py` | `fig7.json` |
+| Highlight image (table of contents) | `figure_code/highlight_image.py` | `fig1.json` |
 | Table 1, class membership | `tables/extend.py`, `tables/class_table.py` | `tables/extend.json` |
 | Table 2, converse in 3D flows | `tables/converse_3d.py` | `tables/theory2_6.json` |
 | Table 3, 3D flows | `tables/make_tables.py` | `tables/output/flows_table.tex` |
@@ -68,7 +82,7 @@ The code was tested with Python 3.13, numpy 2.5, scipy 1.18, sympy 1.14, mpmath 
 | Sec. V D and Appendix A, K-BKZ to O(ε̇⁴), Eq. (38) | `derivations/th2_4.py`, `th2_5.py` | `theory2_4.json` |
 | Sec. VI, dumbbell distribution criterion | `derivations/oq2.py` (part d) | printed |
 
-Equation numbers refer to the submitted version.
+Equation and table numbers in this table refer to the submitted version; `revision/README.md` maps them to the revised manuscript.
 
 ## Licences
 

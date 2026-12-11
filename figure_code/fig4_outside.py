@@ -5,7 +5,7 @@ Curves (x axis: eps_eff taubar; taubar = viscosity-weighted mean relaxation time
   * White-Metzner, constant modulus, tau = tau0/(1 + tau0 sqrt(2 tr D^2))  [closed form; tau depends on tr D^2]
   * single-mode K-BKZ with PSM damping, a = 0.05 and 0.2               [quadrature]
   * two-mode linear PTT, common eps = 0.1, spectrum (0.5, 0.2), (0.5, 1.8)
-  * two-mode linear PTT with unequal eps: (p_k, tau_k/taubar, eps_k) = (0.47, 2.03, 0.080), (0.53, 0.094, 0.0015)
+  * two-mode linear PTT with unequal eps: (p_k, tau_k/taubar, eps_k) = (0.47, 2.02, 0.080), (0.53, 0.094, 0.0015)
   * Oldroyd-B, eta_s/eta0 = 0.1 (composite applied to the total stress)
   * Rouse chain (Maxwell modes)
 Also computed: the multimode linear-PTT scans quoted in Sec. V D and the high-rate plateau factor 0.890.
@@ -102,23 +102,28 @@ def ptt_scan(n_spectra=600, seed=11):
 
 def plot(d):
     plt = setup_matplotlib()
-    fig, ax = plt.subplots(figsize=(3.5, 2.9), constrained_layout=True)
-    style = {'White-Metzner (one tensor)': (PALETTE[0], '-'), 'K-BKZ, one mode, a = 0.05': (PALETTE[1], '-'),
-             'K-BKZ, one mode, a = 0.2': (PALETTE[1], '--'), 'two-mode PTT, common eps': (PALETTE[2], '-'),
-             'two-mode PTT, unequal eps': (PALETTE[2], '--'), 'Oldroyd-B, eta_s/eta0 = 0.1': (PALETTE[3], '-'),
-             'Rouse chain': (INK, '-.')}
-    label = {'K-BKZ, one mode, a = 0.05': 'K-BKZ, one mode, $a=0.05$', 'K-BKZ, one mode, a = 0.2': 'K-BKZ, one mode, $a=0.2$',
-             'two-mode PTT, common eps': r'two-mode PTT, common $\varepsilon$', 'two-mode PTT, unequal eps': r'two-mode PTT, unequal $\varepsilon$',
+    fig, ax = plt.subplots(figsize=(5.4, 2.9), constrained_layout=True)
+    # line style AND marker distinguish every curve, so that colour is not needed (revised version)
+    # linear PTT blue and K-BKZ violet, as in the other figures
+    style = {'White-Metzner (one tensor)': (PALETTE[1], '-', '^'),
+             'K-BKZ, one mode, a = 0.05': (PALETTE[3], (0, (6, 2)), None),
+             'two-mode PTT, common eps': (PALETTE[0], '-', 'o'),
+             'two-mode PTT, unequal eps': (PALETTE[0], (0, (1, 1.3)), None),
+             'Oldroyd-B, eta_s/eta0 = 0.1': (MUTE, (0, (2.5, 1.2)), None),
+             'Rouse chain': (INK, '-.', None)}
+    label = {'K-BKZ, one mode, a = 0.05': 'K-BKZ, one mode, $a=0.05$',
+             'two-mode PTT, common eps': r'two-mode linear PTT, common $\varepsilon$', 'two-mode PTT, unequal eps': r'two-mode linear PTT, unequal $\varepsilon$',
              'Oldroyd-B, eta_s/eta0 = 0.1': r'Oldroyd-B, $\eta_s/\eta_0=0.1$'}
-    for key, (c, ls) in style.items():
+    for key, (c, ls, mk) in style.items():
         p = np.array(d['curves'][key], float)
-        ax.semilogx(p[:, 0], p[:, 1], color=c, ls=ls, label=label.get(key, key))
+        ax.semilogx(p[:, 0], p[:, 1], color=c, ls=ls, lw=1.1, marker=mk, markevery=6, ms=3.6, mfc='none', mew=0.8,
+                    label=label.get(key, key))
     ax.axhline(1, color=MUTE, lw=0.6, ls=':')
     ax.set_xlim(1e-2, 20)
-    ax.set_ylim(0, 2.75)
+    ax.set_ylim(0, 2)
     ax.set_xlabel(r'$\dot\epsilon_{\rm eff}\bar\tau$')
     ax.set_ylabel(r'$\eta_{[P1]}/\eta_{P1}$')
-    ax.legend(loc='upper left', fontsize=6.3, handlelength=2.2)
+    ax.legend(loc='upper left', bbox_to_anchor=(1.02, 1.0), fontsize=6.6, handlelength=3.0, frameon=False)
     fig.savefig(f'{FIGS}/fig4_outside.pdf')
     plt.close(fig)
 

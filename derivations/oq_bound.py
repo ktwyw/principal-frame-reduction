@@ -7,7 +7,11 @@ def run(Gk, nk, eps, T, npts=4000):
         Sk, Nk = y[:n], y[n:]; S_, N_ = Sk.sum(), Nk.sum(); g = eps*np.sqrt(N_**2 + 4*S_**2)/S_
         return np.r_[Gk*g - nk*Sk, 2*g*Sk - nk*Nk]
     tt = np.linspace(t0, T, npts)
-    r = solve_ivp(f, (t0, T), np.r_[Gk*2*eps*t0, Gk*4*eps**2*t0**2], t_eval=tt, rtol=1e-11, atol=1e-15, method='LSODA')
+    # start-up state at t0 for the initial shear rate g0 = 2 eps (the rate the protocol takes as t -> 0), written in
+    # closed form for each mode so that the identity check is not polluted by a truncated Taylor start
+    g0 = 2*eps; x = nk*t0
+    y0 = np.r_[Gk*g0*(-np.expm1(-x))/nk, 2*Gk*g0**2*np.where(x < 1e-4, x**2/2 - x**3/3, 1 - np.exp(-x)*(1 + x))/nk**2]
+    r = solve_ivp(f, (t0, T), y0, t_eval=tt, rtol=1e-11, atol=1e-15, method='LSODA')
     Sk, Nk = r.y[:n], r.y[n:]; S, N = Sk.sum(0), Nk.sum(0); D = np.hypot(N, 2*S); g = eps*D/S
     Sd = (Gk[:, None]*g - nk[:, None]*Sk).sum(0); Nd = (2*g*Sk - nk[:, None]*Nk).sum(0)
     chid = (Sd*N - S*Nd)/D**2                      # d chi/dt, tan 2chi = 2S/N

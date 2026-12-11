@@ -67,22 +67,27 @@ def plot(d):
     plt = setup_matplotlib()
     fig, axs = plt.subplots(1, 2, figsize=(6.8, 2.75), constrained_layout=True)
     ax = axs[0]
-    for (nm, ch), c in zip(d['chains'].items(), PALETTE):
+    lss = [('-', '--'), ('-.', (0, (1, 1.2)))]          # revision: Rouse and Zimm distinguished without colour
+    for (nm, ch), c, (l1, l2) in zip(d['chains'].items(), PALETTE, lss):
         t = np.array([[r[0], r[1]] for r in ch['curve']])
         cp = np.array(ch['comp'])
-        ax.semilogy(t[:, 0], t[:, 1], color=c, label=f'{nm}, exact')
-        ax.semilogy(cp[:, 0], cp[:, 1], color=c, ls='--', label=f'{nm}, composite')
+        ax.semilogy(t[:, 0], t[:, 1], color=c, ls=l1, label=f'{nm}, exact')
+        ax.semilogy(cp[:, 0], cp[:, 1], color=c, ls=l2, lw=1.3, label=f'{nm}, composite')
     ax.axvline(0.5, color=MUTE, lw=0.6, ls=':')
     ax.set_xlim(0, 1.15)
     ax.set_ylim(3, 300)
     ax.set_xlabel(r'$\dot\epsilon\tau_1$')
     ax.set_ylabel(r'$\eta_{P1}/\eta_0$')
-    ax.legend(loc='upper left', bbox_to_anchor=(0.01, 0.87), fontsize=6.5)
+    ax.legend(loc='upper left', bbox_to_anchor=(0.01, 0.87), fontsize=6.5, handlelength=1.8)
     panel_label(ax, '(a)')
     ax = axs[1]
-    for (nm, pts), c, mk in zip(d['defect'].items(), PALETTE, ['o', 's', '^', 'D']):
-        p = np.array(pts)
-        ax.semilogx(p[:, 0], p[:, 1], mk + '-', color=c, ms=3.8, mfc='none', mew=0.9, lw=0.8, label=nm)
+    # one colour and marker per model in all figures (linear PTT blue o, exponential PTT orange s, Giesekus green ^)
+    sty = {'linear PTT': (PALETTE[0], 'o', 'linear PTT, two modes'), 'exponential PTT': (PALETTE[1], 's', 'exponential PTT, two modes'),
+           'Giesekus': (PALETTE[2], '^', 'Giesekus, two modes'), 'K-BKZ (PSM, a = 0.2)': (PALETTE[3], 'D', r'K-BKZ (PSM, $a=0.2$), two modes')}
+    for nm in ['linear PTT', 'exponential PTT', 'Giesekus', 'K-BKZ (PSM, a = 0.2)']:
+        p = np.array(d['defect'][nm])
+        c, mk, lb = sty[nm]
+        ax.semilogx(p[:, 0], p[:, 1], mk + '-', color=c, ms=3.8, mfc='none', mew=0.9, lw=0.8, label=lb)
     ch = d['chains']['Rouse']
     var = ch['t2'] - ch['tbar']**2
     r = np.array([[q[0], (q[1] - q[2]) / (16 * var * q[0]**2)] for q in ch['curve'] if q[2] and q[0] < 0.3])
@@ -92,7 +97,7 @@ def plot(d):
     ax.set_xlim(8e-3, 0.3)
     ax.set_xlabel(r'$\dot\epsilon\bar\tau$')
     ax.set_ylabel(r'$(\eta_{P1}-\eta_{[P1]})\,/\,16\eta_0\mathrm{Var}(\tau)\dot\epsilon^2$')
-    ax.legend(loc='upper left', title='two-mode fluids', title_fontsize=7)
+    ax.legend(loc='upper left', fontsize=6.5)
     panel_label(ax, '(b)', 'lower right')
     fig.savefig(f'{FIGS}/fig3_spectra.pdf')
     plt.close(fig)

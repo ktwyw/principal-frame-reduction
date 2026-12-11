@@ -90,18 +90,20 @@ def table4():
     from fig6_nemd import third_order_analysis
     R = third_order_analysis()
 
-    def pm(v, e):
+    def pm(v, e, mant=2):
+        # mant = decimals of the mantissa in the x10^n form; the NEMD column uses mant=1, the precision of the
+        # coefficients printed by Daivis, Matin & Todd (2007), so that no digit is shown that the source does not give
         ex = int(np.floor(np.log10(abs(v)))) if v != 0 else 0
         if abs(ex) < 3:
-            dec = max(0, 1 - int(np.floor(np.log10(e))))
+            dec = max(0, 1 - int(np.floor(np.log10(e)))) if mant == 2 else max(0, mant - ex)
             return f"${v:.{dec}f}\\pm{e:.{dec}f}$"
-        return f"$({v / 10**ex:.2f}\\pm{e / 10**ex:.2f})\\times10^{{{ex}}}$"
+        return f"$({v / 10**ex:.{mant}f}\\pm{e / 10**ex:.{mant}f})\\times10^{{{ex}}}$"
     rows = []
     for N in [2, 4, 10, 20, 50, 100]:
         r = R[N]
-        tb = f"{r['taubar']:.0f}" if r['taubar'] >= 100 else f"{r['taubar']:.3g}"
+        tb = f"{r['taubar']:.0f}" if r['taubar'] >= 100 else f"{r['taubar']:#.3g}"   # three significant figures (19.0, not 19)
         rows.append(f"{N} & {tb} & {pm(r['b3'], r['db3'])} & {pm(r['q'], r['dq'])} & ${r['fraction']:.2f}\\pm{r['dfraction']:.2f}$ & "
-                    f"{pm(r['X1'], r['dX1'])} & {pm(r['comp_curv'], r['dcomp_curv'])}\\\\")
+                    f"{pm(r['X1'], r['dX1'], mant=1)} & {pm(r['comp_curv'], r['dcomp_curv'])}\\\\")
     hdr = r'$N$ & $\bar\tau$ & $b_3$ & $b_2^2/b_1$ & $b_2^2/b_1b_3$ & $\eta_{P1}$ curvature, NEMD & composite'
     return wrap('nemd_table', 'ccccccc', hdr, rows, star=True)
 
@@ -146,7 +148,10 @@ if __name__ == '__main__':
         else:
             tex = fn()
             open(path, 'w').write(tex)
-        ref = open(os.path.join(HERE, 'manuscript', name + '.tex')).read()
+        # Table 5: the single-run values at Wi = 1, 3, 10, 30, 100 were recomputed for the revised version with this code;
+        # manuscript/bd_table_revised.tex holds those values in the submitted layout (manuscript/bd_table.tex: as submitted).
+        r1 = os.path.join(HERE, 'manuscript', name + '_revised.tex')
+        ref = open(r1 if os.path.exists(r1) else os.path.join(HERE, 'manuscript', name + '.tex')).read()
         same = body(tex) == body(ref)
         ok_all &= same
         print(f'{name:15s}: {"identical to the manuscript table" if same else "DIFFERS from the manuscript table"}')

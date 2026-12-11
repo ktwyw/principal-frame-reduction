@@ -103,7 +103,8 @@ def compute():
 def plot(d):
     plt = setup_matplotlib()
     fig, axs = plt.subplots(1, 2, figsize=(6.8, 2.75), constrained_layout=True)
-    keys = [('UCM', r'UCM, $\dot\epsilon_0\tau=1$', PALETTE[0], 'o'), ('linear PTT', r'PTT, $\dot\epsilon_0\tau=2$', PALETTE[1], 's'),
+    # one colour and marker per model in all figures: linear PTT blue circles, Giesekus green triangles, FENE-P violet
+    keys = [('UCM', r'UCM, $\dot\epsilon_0\tau=1$', INK, 'v'), ('linear PTT', r'linear PTT, $\dot\epsilon_0\tau=2$', PALETTE[0], 'o'),
             ('Giesekus', r'Giesekus, $\dot\epsilon_0\tau=2$', PALETTE[2], '^'), ('FENE-P', r'FENE-P, $\dot\epsilon_0\lambda_H=2$', PALETTE[3], 'D')]
     ax = axs[0]
     for k, lb, c, mk in keys:
@@ -123,15 +124,24 @@ def plot(d):
     ax = axs[1]
     for k, lb, c, mk in keys:
         r = np.array(d[k]['rows'])
-        ax.semilogy(r[:, 1], r[:, 4], color=c, label=lb.split(',')[0])
+        ax.semilogy(r[:, 1], r[:, 4], color=c, lw=1.1)
+        ax.semilogy(r[10::40, 1], r[10::40, 4], mk, mfc='none', mec=c, ms=3.8, mew=0.8, label=lb)
+    try:                                               # rate dependence for linear PTT (revised version)
+        extra = load_json('fig2_rates.json')
+        for e0, ls in (('0.6', (0, (1, 1.2))), ('20.0', (0, (5, 1.5)))):
+            r = np.array(extra[e0])
+            ax.semilogy(r[:, 0], r[:, 1], color=PALETTE[0], lw=0.9, ls=ls,
+                        label=r'linear PTT, $\dot\epsilon_0\tau=%s$' % ('0.6' if e0 == '0.6' else '20'))
+    except FileNotFoundError:
+        pass
     E = np.linspace(0.05, 6, 100)
     ax.semilogy(E, 2 * np.sinh(E), color=INK, ls=':', lw=1.0, label=r'exponential shear, $2\sinh(\dot\epsilon_0t)$')
     ax.set_xlabel(r'Hencky strain $\dot\epsilon_0t$')
     ax.set_ylabel(r'shear strain $\gamma(t)$')
     ax.set_xlim(0, 6.2)
     ax.set_ylim(0.1, 600)
-    ax.legend(loc='upper left', fontsize=6.3)
-    panel_label(ax, '(b)', 'lower right')
+    ax.legend(loc='lower right', fontsize=5.8)
+    panel_label(ax, '(b)', 'upper left')
     fig.savefig(f'{FIGS}/fig2_protocol.pdf')
     plt.close(fig)
 

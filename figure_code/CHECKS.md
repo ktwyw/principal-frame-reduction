@@ -1,6 +1,6 @@
 # Numbers quoted in the manuscript, recomputed
 
-124 of 124 checks pass.
+125 of 125 checks pass.
 
 Default tolerance: half a unit in the last printed digit; "<=" marks upper-bound statements.
 
@@ -50,12 +50,12 @@ Default tolerance: half a unit in the last printed digit; "<=" marks upper-bound
 | fig4 | scan, eps = 0.001: range low | 0.02 | 0.021018 | OK |
 | fig4 | scan, eps = 0.001: range high | 1.17 | 1.1747 | OK |
 | fig5 | BD: composite/true at Wi = 2 | 0.87 | 0.87317 | OK |
-| fig5 | BD: composite/true at Wi = 3 | 0.70 | 0.70119 | OK |
+| fig5 | BD: composite/true at Wi = 3 | 0.70 | 0.69904 | OK |
 | fig5 | BD: composite/true at Wi = 5 | 0.52 | 0.52248 | OK |
-| fig5 | BD: smallest ratio for Wi >= 10 (43%) | 0.43 | 0.42906 | OK |
-| fig5 | BD: largest ratio for Wi >= 10 (47%) | 0.47 | 0.46806 | OK |
-| fig5 | BD: ratio at Wi = 0.5 within 1% | 1.00 | 1.0023 | OK |
-| fig5 | BD: ratio at Wi = 1 within 1% | 1.00 | 0.99225 | OK |
+| fig5 | BD: smallest ratio for Wi >= 10 (43%) | 0.43 | 0.42908 | OK |
+| fig5 | BD: largest ratio for Wi >= 10 (47%) | 0.47 | 0.46777 | OK |
+| fig5 | BD: ratio at Wi = 0.5 (tabulated run) | 1.002 | 1.0023 | OK |
+| fig5 | BD: ratio at Wi = 1 (tabulated run) | 0.990 | 0.98968 | OK |
 | fig5 | BD: Wi = 10, halved time step | 0.467 | 0.46702 | OK |
 | fig5 | BD: Wi = 10, other seed | 0.467 | 0.46722 | OK |
 | fig5 | BD: b = 20 | 0.48 | 0.4837 | OK |
@@ -112,21 +112,22 @@ Default tolerance: half a unit in the last printed digit; "<=" marks upper-bound
 | fig7 | Rouse-like coil-stretch rate 1/2tau_1 from the chain spectrum, low end | 0.25 | 0.25086 | OK |
 | fig7 | solvent share of the shear stress at 63 1/s (3%) | 0.03 | 0.031029 | OK |
 | fig7 | largest change of eta_[P1] by solvent subtraction (at most 3%) | 0.03 | 0.030927 | OK |
-| fig7 | 4 eta0 [Pa s] | 15.3 | 15.196 | OK |
-| fig7 | composite / 4 eta0 for eps_eff <= 1: smallest (10% above) | 1.10 | 1.0854 | OK |
+| fig7 | 4 eta0 [Pa s] | 15.2 | 15.196 | OK |
+| fig7 | composite / 4 eta0 for eps_eff <= 1: smallest (13% above) | 1.13 | 1.1311 | OK |
 | fig7 | composite / 4 eta0 for eps_eff <= 1: largest (25% above) | 1.25 | 1.2539 | OK |
 | fig7 | composite at the highest rate [Pa s] | 70 | 69.92 | OK |
 | fig7 | highest eps_eff [1/s] | 5.7 | 5.6609 | OK |
 | fig7 | composite at 1 1/s [Pa s] | 19 | 19.116 | OK |
 | fig7 | composite at 5 1/s [Pa s] | 55 | 54.95 | OK |
-| fig7 | linear PTT: eta_P1 at 1 1/s | 35 | 34.923 | OK |
-| fig7 | linear PTT: eta_P1 at 5 1/s | 42 | 41.542 | OK |
+| fig7 | linear PTT: eta_P1 at 1 1/s | 34 | 34.303 | OK |
+| fig7 | linear PTT: eta_P1 at 5 1/s | 41 | 41.057 | OK |
 | fig7 | exponential PTT: eta_P1 at 1 1/s | 24 | 24.301 | OK |
 | fig7 | exponential PTT: eta_P1 at 5 1/s | 26 | 25.962 | OK |
-| fig7 | Giesekus: eta_P1 at 1 1/s | 35 | 35.239 | OK |
-| fig7 | Giesekus: eta_P1 at 5 1/s | 56 | 55.518 | OK |
+| fig7 | Giesekus: eta_P1 at 1 1/s | 35 | 35.236 | OK |
+| fig7 | Giesekus: eta_P1 at 5 1/s | 56 | 55.512 | OK |
 | fig7 | multimode fits: smallest rms log misfit | 0.14 | 0.14312 | OK |
 | fig7 | multimode fits: largest rms log misfit | 0.21 | 0.2065 | OK |
-| fig7 | single-mode Rolie-Poly: rms log misfit | 0.21 | 0.21124 | OK |
+| fig7 | multimode fits: every mode parameter inside its admissible range (no clipping) | 1 | 1 | OK |
+| fig7 | single-mode Rolie-Poly: rms log misfit | 0.20 | 0.20424 | OK |
 | fig7 | single mode vs SAOS: rms factor | 3.5 | 3.459 | OK |
-| fig7 | composite within 18% of the single-mode Rolie-Poly eta_P1 | <= 0.18 | 0.17489 | OK |
+| fig7 | composite within 18% of the single-mode Rolie-Poly eta_P1 | <= 0.18 | 0.17615 | OK |

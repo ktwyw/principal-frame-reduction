@@ -1,0 +1,131 @@
+===== check_bd_statistics.py
+Wi =   0.5: 0.9952 +- 0.0045  (rel. SE 0.456%, blocking 0.598%)
+Wi =   1.0: 0.9850 +- 0.0034  (rel. SE 0.350%, blocking 0.440%)
+Wi =   2.0: 0.8703 +- 0.0021  (rel. SE 0.244%, blocking 0.345%)
+Wi =   3.0: 0.6962 +- 0.0013  (rel. SE 0.187%, blocking 0.220%)
+Wi =   5.0: 0.5201 +- 0.0009  (rel. SE 0.172%, blocking 0.154%)
+Wi =  10.0: 0.4670 +- 0.0003  (rel. SE 0.066%, blocking 0.096%)
+Wi =  20.0: 0.4551 +- 0.0001  (rel. SE 0.030%, blocking 0.084%)
+Wi =  30.0: 0.4492 +- 0.0001  (rel. SE 0.019%, blocking 0.064%)
+Wi =  50.0: 0.4411 +- 0.0001  (rel. SE 0.034%, blocking 0.058%)
+Wi = 100.0: 0.4293 +- 0.0001  (rel. SE 0.026%, blocking 0.040%)
+largest relative SE for Wi >= 2: 0.244%; blocking inflation up to 2.71; deficit at Wi = 1 relative to Hookean: 0.76%
+Table V, Wi = 0.5: eps_eff = 0.229, eta_[P1] = 4.28
+Table V, Wi = 1: eps_eff = 0.385, eta_[P1] = 5.86
+Table V, Wi = 2: eps_eff = 0.564, eta_[P1] = 9.94
+Table V, Wi = 3: eps_eff = 0.685, eta_[P1] = 13.79
+Table V, Wi = 5: eps_eff = 0.882, eta_[P1] = 19.55
+Table V, Wi = 10: eps_eff = 1.288, eta_[P1] = 27.25
+Table V, Wi = 20: eps_eff = 1.960, eta_[P1] = 33.10
+Table V, Wi = 30: eps_eff = 2.539, eta_[P1] = 35.45
+Table V, Wi = 50: eps_eff = 3.539, eta_[P1] = 37.53
+Table V, Wi = 100: eps_eff = 5.654, eta_[P1] = 38.79
+===== check_double_reptation.py
+mono DR 0.9636897277796992
+1.02 linear 0.786 DR 0.8557 Var/mean2 DR 0.169 lin 0.272
+1.05 linear 0.5622 DR 0.716 Var/mean2 DR 0.397 lin 0.779
+1.1 linear 0.3284 DR 0.5378 Var/mean2 DR 0.859 lin 2.045
+===== check_fenep_and_ptt_startup.py
+FENE-P gamma H=6 e0=2: 62.102058840669365
+0.5 FENE-P eta 0.936 N1 0.44 over BD 0.122
+1 FENE-P eta 0.915 N1 1.67 over BD 0.162
+2 FENE-P eta 0.851 N1 5.79 over BD 0.25
+3 FENE-P eta 0.781 N1 10.99 over BD 0.308
+5 FENE-P eta 0.665 N1 22.14 over BD 0.373
+10 FENE-P eta 0.493 N1 48.52 over BD 0.431
+20 FENE-P eta 0.342 N1 93.36 over BD 0.467
+30 FENE-P eta 0.271 N1 131.79 over BD 0.485
+50 FENE-P eta 0.199 N1 198.16 over BD 0.507
+100 FENE-P eta 0.129 N1 333.94 over BD 0.532
+terminal eff rate 0.974474374535852
+max excess 0.5055890914928227 at H 1.5514110908098433
+===== check_kbkz.py
+predicted eps^4 coefficient -846.8480000000002
+exp: eps = 0.00500, apparent eps^4 coefficient -846.838
+exp: eps = 0.01000, apparent eps^4 coefficient -846.771
+exp: eps = 0.01998, apparent eps^4 coefficient -845.956
+psm: eps = 0.00500, apparent eps^4 coefficient -844.149
+psm: eps = 0.01000, apparent eps^4 coefficient -836.214
+psm: eps = 0.01998, apparent eps^4 coefficient -806.648
+single mode: (composite - planar)/(384 a eps^4) = 1.0024 at eps = 0.0100
+single mode: (composite - planar)/(384 a eps^4) = 1.0094 at eps = 0.0200
+single mode a = 0.05: largest composite/planar = 1.759 at eps_eff tau = 1.30
+===== check_ldpe_laun.py
+eta0 4376.599999944765 <tau> 6.6574763323339505 1/<tau> 0.15020706797607558 breadth 0.12913504876795195
+0.7 max eps_eff 279.24 at gdot 5354.7 P1 on [1,20]: min 4612.0 max 10908.0 at 1: 10908.0 at 20: 4611.0
+2.23 max eps_eff 34.56 at gdot 487.7 P1 on [1,20]: min 13533.0 max 18488.0 at 1: 13554.0 at 20: 18309.0
+===== check_lemma_and_protocol_strains.py
+Giesekus a1,a2 5.701562118716423 0.3523499553602906 W/h 1.1317390092597202 [0.34, 1.13, 3.4]
+lptt gamma at H=6, e0=2: 36.359256765724986
+gies gamma at H=6, e0=2: 42.50904054226846
+lptt rates [np.float64(19.1), np.float64(25.5), np.float64(36.4), np.float64(54.6), np.float64(93.4)] exp shear 403.42631474055844
+===== check_likhtman_mcleish.py
+10 (np.float64(0.9545), np.float64(0.0477), 'eps*tdf', np.float64(3.43)) (np.float64(0.9547), np.float64(0.0475), 'eps*tdf', np.float64(3.43))
+30 (np.float64(0.9793), np.float64(0.0211), 'eps*tdf', np.float64(4.89)) (np.float64(0.9793), np.float64(0.0211), 'eps*tdf', np.float64(4.89))
+100 (np.float64(0.9864), np.float64(0.0138), 'eps*tdf', np.float64(15.59)) (np.float64(0.9864), np.float64(0.0138), 'eps*tdf', np.float64(15.59))
+===== check_proposition2_examples.py
+scaled   e0=0.4: max|ratio-1|=0.0195 (max ratio 1.0195)  shear stress change vs base: max 0.017
+offdiag  e0=0.4: max|ratio-1|=1.41e-11 (max ratio 1.0000)  shear stress change vs base: max 0.409
+base     e0=0.4: max|ratio-1|=1.41e-11 (max ratio 1.0000)
+scaled   e0=1.0: max|ratio-1|=0.605 (max ratio 1.6049)  shear stress change vs base: max 0.500
+base     e0=1.0: max|ratio-1|=1.23e-11 (max ratio 1.0000)
+===== check_proposition2_rate_limit.py
+e0=0.2: reached t=60.00 sustained=True max shear-stress change 0.0123 (t<=8: 0.0120); steady 0.0123
+e0=0.3: reached t=60.00 sustained=True max shear-stress change 0.0798 (t<=8: 0.0775); steady 0.0798
+e0=0.4: reached t=60.00 sustained=True max shear-stress change 0.4091 (t<=8: 0.3921); steady 0.4091
+e0=0.45: reached t=5.31 sustained=False
+e0=0.5: reached t=3.43 sustained=False
+e0=0.6: reached t=2.27 sustained=False
+e0=0.8: reached t=1.43 sustained=False
+e0=1.0: reached t=1.06 sustained=False
+===== check_protocol_high_rates.py
+UCM 1.0 max rel dev 3.9e-13
+linear PTT 0.6 max rel dev 8.1e-13
+linear PTT 1.0 max rel dev 6.8e-13
+linear PTT 2.0 max rel dev 6.1e-13
+linear PTT 5.0 max rel dev 7.5e-13
+linear PTT 20.0 max rel dev 9.0e-13
+Giesekus 0.6 max rel dev 4.7e-13
+Giesekus 1.0 max rel dev 5.1e-13
+Giesekus 2.0 max rel dev 3.7e-13
+Giesekus 5.0 max rel dev 4.1e-13
+Giesekus 20.0 max rel dev 4.6e-13
+FENE-P 0.6 max rel dev 6.9e-13
+FENE-P 1.0 max rel dev 7.9e-13
+FENE-P 2.0 max rel dev 1.3e-12
+FENE-P 5.0 max rel dev 2.2e-12
+FENE-P 20.0 max rel dev 9.5e-12
+largest deviation 9.499623310205152e-12
+===== check_protocol_maxwell.py
+two-mode short time: (1-r)/pred [1.10182512 1.20297749 1.3949864 ]
+two-mode ratio at t=1,3,10,60: [0.999 0.979 0.862 0.772]
+Rouse e0 tau1= 1.0 ratios at x=.5,1,2 [0.984 0.926 0.696]
+Rouse e0 tau1= 10.0 ratios at x=.5,1,2 [0.984 0.924 0.66 ]
+Rouse e0= 0.2 long-time ratio [0.962]
+Rouse e0= 0.4 long-time ratio [0.663]
+===== check_protocol_power_law.py
+(1-r)/x^2 [0.05385939 0.05583542 0.05694872 0.05786563] pred 0.05925925925925926
+(g/2e0-1)/x^2 [0.23226566 0.22764018 0.22530473 0.22373468] pred 0.2222222222222222
+===== check_ptt_unequal_eps.py
+largest composite/planar, unrounded parameters: 1.5922934097850563 ; rounded: 1.5996777214113986 ; plateau factor 0.8904978319677063
+===== check_spectra_and_closed_forms.py
+--- Maxwell pair at 0.25
+5.333333333333333 12.546517809675708
+--- steady ratio two-mode at 0.2 (protocol limit 0.77)
+0.7723210412147504
+--- Rouse 200 modes / infinite
+200 0.2 exact 4.471422182353074 comp 4.29964506784756 ratio 0.9615833380297996
+200 0.4 exact 8.364292098921123 comp 5.546024156295616 ratio 0.6630595979558122
+20000 0.2 exact 4.470007093301734 comp 4.297715186039819 ratio 0.9614560103226474
+20000 0.4 exact 8.351191608113083 comp 5.533204424522009 ratio 0.6625646595327267
+Rouse r 0.6999999999999998 Zimm r 0.5244238542607129 div R 0.7599088773175333 Z 1.0866271562597771
+--- DE
+tau/td 0.9869604401089355 0.9869604401089358 r 0.9882352941176467 0.9882352941176471
+--- discrete Rouse tau1/taubar
+20 1.5097364200519379
+50 1.518192384008962
+--- PIB k=1.9 tau1/<tau> 1.5942866270778209
+--- WM
+1.1296296296296298 2.2303560217883005 1.9205531989934392
+--- PTT plateau 0.8904978319677063
+--- polyd linear mixing [0.786035887505861, 0.5622274726102392, 0.3283680696502706]

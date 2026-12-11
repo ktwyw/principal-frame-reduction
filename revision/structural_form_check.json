@@ -1,0 +1,15 @@
+{
+ "0.2": {
+  "max_dev": 2.520761377411418e-11,
+  "shear_stress_change": 0.012290626493501811,
+  "shear_stress_change_first_8tau": 0.012007204211331288,
+  "steady_shear_stress_change": 0.01229062649348705
+ },
+ "0.4": {
+  "max_dev": 2.3116397684930234e-11,
+  "shear_stress_change": 0.4091351353580951,
+  "shear_stress_change_first_8tau": 0.3924334997907093,
+  "steady_shear_stress_change": 0.40913513535797524
+ },
+ "highest_sustained_rate": 0.43255615234375006
+}

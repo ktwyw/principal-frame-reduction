@@ -1,0 +1,18 @@
+{
+ "tau_Z": 4.99,
+ "nu": 0.593,
+ "n_modes": 20000,
+ "mean_tau": 2.9209226472409777,
+ "breadth": 0.6376290486564864,
+ "var_tau": 4.848700891826486,
+ "leading_correction_fraction_at_0p1": 0.19394803567305946,
+ "half_inverse_tau1": 0.1002004008016032,
+ "half_inverse_mean_tau": 0.17117878848051182,
+ "rms_log_misfit_more_closed_form": 0.1985120611566017,
+ "eta0_more_closed_form": 4.8084,
+ "Gp_ratio_lowest_frequency": 2.3388960367434763,
+ "Gc_fit": 0.48508362899602986,
+ "eta0_fit": 4.650954156446257,
+ "rms_log_misfit_discrete_refit": 0.2296713724179221,
+ "eta_steady_at_0p1": 3.89342
+}

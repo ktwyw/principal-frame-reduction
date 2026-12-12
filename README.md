@@ -4,7 +4,7 @@ This repository holds the code and data for
 
 > Y. Wang, *Principal-frame reduction of steady viscoelastic flows: generalizing the equivalence of shear and planar extension*, submitted to the Journal of Rheology (2026).
 
-Release `v1.0.0` (October 2026) matches the submitted version; release `v1.1.0` (December 2026) matches the revised version. Release `v1.1.1` makes small corrections to code, checks and documentation; no figure, table or quoted number changes (see the end of `revision/README.md`).
+Release `v1.0.0` (October 2026) matches the submitted version; release `v1.1.0` (December 2026) matches the revised version. Release `v1.1.1` makes small corrections to code, checks and documentation, and replaces the highlight image by the one submitted with the revised version; no figure, table or quoted number of the paper changes (see the end of `revision/README.md`).
 
 The paper builds on the composite proposed by N. King and G. H. McKinley, Phys. Rev. Lett. **137**, 144003 (2026). Their composite projects steady-shear data onto the principal axes of the stress to estimate the planar extensional viscosity.
 

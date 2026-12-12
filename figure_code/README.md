@@ -29,7 +29,7 @@ Each script also runs on its own, e.g. `python3 fig3_spectra.py`. Add `--plot` t
 | File | Content | Runtime |
 |---|---|---|
 | `common.py` | Plot style; kinematics; single-tensor models (UCM, Johnson-Segalman, linear and exponential PTT, Giesekus, FENE-P, Rolie-Poly); steady-state solver for any homogeneous flow; the King–McKinley composite and the principal-frame projection; closed-form single-mode material functions for multimode fluids; K-BKZ quadrature; the `Checks` class. Running `python3 common.py` self-tests the closed forms against the full-tensor solver. | 1 min |
-| `fig1_collapse.py` | **Fig. 1**: Giesekus and Rolie-Poly in planar flows of four flow types, projected onto the stress eigenframe, against independently computed planar extension. | ~10 min |
+| `fig1_collapse.py` | **Fig. 1**: Giesekus and Rolie-Poly in planar flows of four flow types (simple shear, an extension-dominated mixed flow, a rotation-dominated or elliptic flow, planar extension), projected onto the stress eigenframe, against independently computed planar extension. | ~10 min |
 | `fig2_protocol.py` | **Fig. 2**: the rate-controlled shear protocol (Eq. 19) against start-up of planar extension; the shear strain required, against exponential shear. | 1 min |
 | `fig3_spectra.py` | **Fig. 3**: Rouse and Zimm chains, exact against composite; the scaled slow-flow defect (Eq. 34) for four nonlinear two-mode fluids and the Rouse chain. | 2 min |
 | `fig4_outside.py` | **Fig. 4**: the ratio composite/planar viscosity for White–Metzner, K-BKZ, multimode PTT, Oldroyd-B and Rouse fluids; the multimode-PTT scans; the high-rate Cauchy–Schwarz factor. | 5 min |
@@ -37,7 +37,7 @@ Each script also runs on its own, e.g. `python3 fig3_spectra.py`. Add `--plot` t
 | `fig5_fene.py` | **Fig. 5**: FENE-P (computed) against FENE Brownian dynamics (stored in `data/fene_bd_records.json`; regenerate with `--recompute`). | 1 min |
 | `fig6_nemd.py` | **Fig. 6 and Table 4**: the NEMD data of Daivis, Matin and Todd (2003, 2007), the composite built from them, and Maxwell modes with the Rouse spectrum. | seconds |
 | `fig7_pib.py` | **Fig. 7**: polyisobutylene solution. Relaxation spectra, composite with solvent subtraction, multimode PTT and Giesekus fits, single-mode Rolie-Poly. Needs the public data file. | 5 min |
-| `highlight_image.py` | **Highlight (table-of-contents) image** for the journal: steady simple shear and planar extension of a UCM fluid (closed forms; the extension aligned with the principal axes of the shear stress, at the effective rate), whose stress ellipses are identical, over the Fig. 1(a) collapse redrawn from `data/fig1.json` (nothing recomputed). Writes `figures/highlight_image.tif`, 8.0139 in × 6.2739 in at 300 dpi (2404 × 1882 px), as the journal requires. | seconds |
+| `highlight_image.py` | **Highlight (table-of-contents) image** of the revised version: steady simple shear and planar extension of a UCM fluid (closed forms; the extension aligned with the principal axes of the shear stress, at the effective rate), whose conformation ellipses are identical, over the Fig. 1(a) collapse redrawn from `data/fig1.json` (nothing recomputed); the title states the scope of the result. Writes `figures/highlight_image.tif`, 8.0139 in × 6.2739 in at 300 dpi (2404 × 1882 px), as the journal requires. | seconds |
 | `run_all.py` | Runs everything and writes `CHECKS.md`. | |
 
 ## Data sources

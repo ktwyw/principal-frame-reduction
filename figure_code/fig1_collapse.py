@@ -2,7 +2,8 @@
 Figure 1 -- principal-frame reduction for planar flows (Sec. III D of the manuscript).
 
 For the Giesekus (alpha_G = 0.2) and Rolie-Poly models we solve the full six-component tensor equations in steady
-planar flows L = gdot (e1 e2 + alpha e2 e1) for alpha = 0 (simple shear), 0.3, -0.3 and 1 (planar extension),
+planar flows L = gdot (e1 e2 + alpha e2 e1) for alpha = 0 (simple shear), 0.3 (extension-dominated mixed flow,
+hyperbolic streamlines), -0.3 (rotation-dominated or elliptic flow, closed streamlines) and 1 (planar extension),
 project the stress onto its own principal axes, and plot
     (s+ - s-)/d1   and   (s3 - s-)/d1     against   d1 = n+.D.n+ .
 The lines are the first and second planar extensional viscosities computed independently from rest in planar

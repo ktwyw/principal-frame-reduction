@@ -101,8 +101,8 @@ were made, and they supersede the corresponding statements above (in particular 
 
 ## Version 1.1.1 (December 2026)
 
-Small corrections to code, checks and documentation. No figure, table or number quoted in the manuscript changes, and
-the figure files are those of v1.1.0.
+Small corrections to code, checks and documentation, and the highlight image of the revised version. No figure, table or
+number quoted in the manuscript changes, and the files of Figs. 1-7 are those of v1.1.0.
 
 - `figure_code/common.py`: `giesekus_shear` is written without differences of nearly equal numbers, so it stays accurate
   at very small Weissenberg numbers and for alpha -> 0 (it agrees with a 60-digit evaluation to 2e-14). In
@@ -116,4 +116,12 @@ the figure files are those of v1.1.0.
 - `figure_code/run_all.py`: all scripts are started in the same way.
 - `requirements.txt`: numpy >= 2.0 (`np.trapezoid`) and Pillow.
 - `derivations/th2_2.py`: an unused import was removed.
+- `figure_code/highlight_image.py` and `figure_code/figures/highlight_image.tif`: the highlight image submitted with the
+  revised version. Same calculations and data as before (UCM fluid at Wi = 1, Fig. 1(a) data); the title now states the
+  scope ("for a broad class of single-tensor models, not for all fluids"), the planar-extension streamlines are drawn
+  exactly, and the conformation ellipse is drawn once per panel and translucent, as a tensor glyph. With matplotlib 3.10.9
+  the script reproduces the submitted file byte for byte; other versions differ slightly in text rendering.
+- `figure_code/fig1_collapse.py` (docstring) and `figure_code/README.md`: the four planar flows are named as in the revised
+  text: simple shear, an extension-dominated mixed flow (alpha = 0.3), a rotation-dominated or elliptic flow
+  (alpha = -0.3) and planar extension.
 - This file: the deficit at Wi = 1 relative to the Hookean check is 0.76% ("about 0.8%"); `zimm_more.py` added to the table.

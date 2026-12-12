@@ -17,6 +17,7 @@ Brownian-dynamics replicas (`bd_replicas.py`, about 5-6 core-hours; uses all cor
 | `spectral_breadth.py` | Viscosity-weighted moments of the Doi-Edwards, Rouse and Zimm spectra; polydisperse reptation with linear mixing (closed form checked by quadrature). | Sec. V C, Table IV, Eq. 37 |
 | `lm_breadth.py` | Spectral breadth of the Likhtman-McLeish (2002) relaxation modulus (contour-length fluctuations, no constraint release). | Table IV |
 | `double_reptation.py` | Polydisperse reptation with double reptation (des Cloizeaux 1988) against linear mixing. | Sec. V C, Table IV |
+| `zimm_more.py` | The Zimm spectrum of More et al. (2024) for the polyisobutylene solution: moments, leading correction, and misfit to the moduli of King (2026). Needs `../figure_code/data/fig7.json`. | Sec. VIII |
 | `fig2_rates.py` | Shear strain required by the protocol for the linear PTT model at five rates. | Fig. 2(b), Sec. IV |
 
 Figure code changed in this revision (`../figure_code`): `fig2_protocol.py` (rates in the legend of panel b, two added curves),
@@ -38,7 +39,7 @@ The 125 numbers quoted from Figs. 1-7 are re-checked by `../figure_code/run_all.
 
 ## Independent re-check (`recheck/`)
 
-Before resubmission the derivations and the principal numbers of the paper were checked a second time with code written
+The derivations and the principal numbers of the paper were checked a second time with code written
 independently of every script above and of `../figure_code` (no code is shared). `recheck/run_all.sh` runs all of it
 (about 30-40 min on 2 cores) and writes `recheck/recheck_log.txt`; several scripts also write a `.json` file.
 
@@ -57,7 +58,7 @@ independently of every script above and of `../figure_code` (no code is shared).
 | `check_proposition2_rate_limit.py` | Highest rate at which the off-diagonal model can follow the protocol (between 0.4 and 0.45). |
 | `check_kbkz.py` | K-BKZ: eps^4 coefficient of Eq. (37) by quadrature (two damping functions), single-mode 384 a, and the 76% overshoot. |
 | `check_ptt_unequal_eps.py` | Linear-PTT pair with unequal eps (59%; 60% with the rounded parameters of the Fig. 4 caption). |
-| `check_bd_statistics.py` | Brownian-dynamics means, standard errors and the derived statements (at most 0.25% for Wi >= 2; 0.7% deficit at Wi = 1 relative to the Hookean check); Table V arithmetic. |
+| `check_bd_statistics.py` | Brownian-dynamics means, standard errors and the derived statements (at most 0.25% for Wi >= 2; about 0.8% deficit at Wi = 1 relative to the Hookean check); Table V arithmetic. |
 
 The re-check confirmed all derivations and all values, apart from four small corrections that were made in the revised
 manuscript: 4 eta0 = 15.2 (not 15.3) Pa s and 9-25% (not 10-25%) for the polyisobutylene solution, "three to six" (not
@@ -85,7 +86,7 @@ numbering are now Eqs. (24)-(33), and later numbers are lower by three.
 
 ## Corrections of December 2026
 
-After the revision was complete the repository was audited independently. No result changed; the following corrections
+The repository was checked again in December 2026. No result changed; the following corrections
 were made, and they supersede the corresponding statements above (in particular the "9-25%" range).
 
 - `figure_code/fig7_pib.py`: one cutoff for Psi1 (above 0.28 1/s) in the fits and in the composite function, which is
@@ -97,3 +98,22 @@ were made, and they supersede the corresponding statements above (in particular 
 - Figures 1-4, 6 and 7: one colour and symbol per model in all figures; the axis of Fig. 1 extends to 300.
 - `zimm_more.py`: the Zimm spectrum of More et al. (2024) used for the same solution by King et al. (arXiv:2611.10780),
   compared with the spectra of Fig. 7(a).
+
+## Version 1.1.1 (December 2026)
+
+Small corrections to code, checks and documentation. No figure, table or number quoted in the manuscript changes, and
+the figure files are those of v1.1.0.
+
+- `figure_code/common.py`: `giesekus_shear` is written without differences of nearly equal numbers, so it stays accurate
+  at very small Weissenberg numbers and for alpha -> 0 (it agrees with a 60-digit evaluation to 2e-14). In
+  `figure_code/data/fig7.json` the fitted parameters and curves of the multimode Giesekus model change by at most 0.04%.
+- `figure_code/data/fig5.json` was regenerated with the released code: five entries of the FENE-P against FENE comparison
+  changed by up to 0.005 (absolute).
+- `figure_code/fig5_fene.py`: the check of "below 5% for eps lambda_H >= 1.3" now includes the run at Wi = 10
+  (rate 1.288); the largest difference is 4.5%.
+- `figure_code/fig6_nemd.py`: the labels of two checks follow the wording "three to six".
+- `figure_code/fig7_pib.py`: the docstring states that the chain-like spectrum is truncated at P = 200 modes.
+- `figure_code/run_all.py`: all scripts are started in the same way.
+- `requirements.txt`: numpy >= 2.0 (`np.trapezoid`) and Pillow.
+- `derivations/th2_2.py`: an unused import was removed.
+- This file: the deficit at Wi = 1 relative to the Hookean check is 0.76% ("about 0.8%"); `zimm_more.py` added to the table.

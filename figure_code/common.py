@@ -271,10 +271,14 @@ def giesekus_shear(eta_k, tau_k, al, gdot):
     Wi = tau_k * gdot
     if Wi == 0:
         return 0.0, 0.0
-    chi = np.sqrt((np.sqrt(1 + 16 * al * (1 - al) * Wi**2) - 1) / (8 * al * (1 - al) * Wi**2))
-    f = (1 - chi) / (1 + (1 - 2 * al) * chi)
+    # Written without differences of nearly equal numbers, so that it stays accurate for Wi -> 0 and al -> 0:
+    # with s = sqrt(1 + 16 al (1 - al) Wi^2), chi^2 = 2/(1 + s) and 1 - chi = 16 al (1 - al) Wi^2 / ((1 + s)^2 (1 + chi)).
+    s = np.sqrt(1 + 16 * al * (1 - al) * Wi**2)
+    chi = np.sqrt(2 / (1 + s))
+    q = 16 * (1 - al) / ((1 + s)**2 * (1 + chi) * (1 + (1 - 2 * al) * chi))      # q = f / (al Wi^2)
+    f = al * Wi**2 * q
     eta = eta_k * (1 - f)**2 / (1 + (1 - 2 * al) * f)
-    psi1 = 2 * eta_k * tau_k * f * (1 - al * f) / (Wi**2 * al * (1 - f))
+    psi1 = 2 * eta_k * tau_k * q * (1 - al * f) / (1 - f)
     return eta * gdot, psi1 * gdot**2
 
 

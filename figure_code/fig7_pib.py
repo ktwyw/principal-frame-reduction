@@ -6,8 +6,8 @@ Data: N. King, figshare (2026), doi:10.6084/m9.figshare.32005782 (CC BY 4.0), fi
 
 Steps
   (A) Linear relaxation spectrum: non-negative least squares (NNLS) fits of G' and G'' - eta_s omega with relaxation times
-      fixed on logarithmic grids (5, 7, 7 and 9 modes), and a chain-like spectrum tau_p = tau_1 p^-k with equal moduli
-      (nonlinear least squares on ln G', ln G''). Moments eta0, <tau>, <tau^2> of each.
+      fixed on logarithmic grids (5, 7, 7 and 9 modes), and a chain-like spectrum tau_p = tau_1 p^-k with equal moduli,
+      truncated at P = 200 modes (nonlinear least squares on ln G', ln G''; the fitted k depends slightly on P). Moments eta0, <tau>, <tau^2> of each.
   (B) Composite from the measured flow curve (Eqs. 1-2), with and without subtraction of the solvent (eta_s = 18 mPa s).
   (C) Three multimode nonlinear models sharing the 7-mode spectrum -- linear PTT, exponential PTT, Giesekus -- with a
       mode-dependent parameter p_k = p_1 (tau_k/tau_max)^m fitted to ln eta (gdot <= 63 1/s) and ln Psi1
@@ -16,13 +16,11 @@ Steps
       (D) The single-mode Rolie-Poly model of King & McKinley, with the solvent viscosity added in every flow.
   Psi1 below 0.28 1/s (0.25 1/s and lower) is at the transducer noise floor and is used nowhere (PSI1_MIN).
 
-Run:  python3 -I fig7_pib.py /path/to/PIB_freqsweep_flowcurve.xlsx    (about 5-10 min)
-      (-I isolates the interpreter from the current directory, a precaution when reading a downloaded file)
+Run:  python3 fig7_pib.py /path/to/PIB_freqsweep_flowcurve.xlsx    (about 5-10 min)
 """
 import os
 import sys
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))     # needed with python3 -I
 import numpy as np
 from scipy.optimize import nnls, least_squares, minimize
 from common import (lptt_shear, lptt_ext, eptt_shear, eptt_ext, giesekus_shear, giesekus_ext, rolie_poly, steady_state,

@@ -12,6 +12,6 @@ for name, k in [('Rouse', 2.0), ('Zimm', 1.5)]:
     for w in [0.1, 0.2, 0.3, 0.4, 0.45]:
         tr, c = chain(k, w); print(f'   eps*tau1={w}: true eta_P1/eta0 = {tr:.4f}, composite = {c:.4f}, ratio = {c/tr:.4f}')
 print('exact Rouse: tbar = pi^2/15 =', np.pi**2/15, '; <tau^2>/tbar^2 = 10/7 =', 10/7)
-# two-mode pair used in the audit
+# two-mode pair used as a test case
 p1 = lambda e, modes: sum(4*h/(1-4*t*t*e*e) for h, t in modes)
 print('two-mode pair at eps=0.25:', p1(.25, [(1, 1)]), p1(.25, [(.5, .2), (.5, 1.8)]))

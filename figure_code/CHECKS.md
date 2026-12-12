@@ -62,7 +62,7 @@ Default tolerance: half a unit in the last printed digit; "<=" marks upper-bound
 | fig5 | BD: b = 100 | 0.46 | 0.45723 | OK |
 | fig5 | FENE-P overestimates N1 at Wi = 3 (31%) | 0.31 | 0.30817 | OK |
 | fig5 | FENE-P overestimates N1 at Wi = 100 (53%) | 0.53 | 0.53238 | OK |
-| fig5 | FENE-P vs FENE planar viscosity for eps lambda >= 1.3: below 5% (|difference| - 0.025 within 0.025) | 0.025 | 0.019147 | OK |
+| fig5 | FENE-P vs FENE planar viscosity for eps lambda >= 1.3 (all BD rates from 1.288, Wi = 10, upwards): below 5% | <= 0.05 | 0.045279 | OK |
 | fig5 | FENE-P vs FENE planar viscosity: up to 60% near the transition | 0.6 | 0.58092 | OK |
 | fig6 | Table 4: b2^2/(b1 b3) for N = 2 | 0.43 | 0.43499 | OK |
 | fig6 | Table 4: b2^2/(b1 b3) for N = 4 | 0.52 | 0.51791 | OK |
@@ -87,8 +87,8 @@ Default tolerance: half a unit in the last printed digit; "<=" marks upper-bound
 | fig6 | N = 50: ratio at eps_eff taubar ~ 2 | 0.25 | 0.2467 | OK |
 | fig6 | N = 50: ratio at the highest rate, constant-volume data | 0.17 | 0.16714 | OK |
 | fig6 | N = 50: ratio at the highest rate, constant-normal-pressure data | 0.24 | 0.2385 | OK |
-| fig6 | abstract: factor four to six (1/ratio, constant volume) | 6 | 5.983 | OK |
-| fig6 | abstract: factor four to six (1/ratio, constant P_zz) | 4 | 4.1928 | OK |
+| fig6 | abstract: three to six times below; N = 50, constant volume (1/ratio) | 6 | 5.983 | OK |
+| fig6 | N = 50, constant P_zz (1/ratio) | 4 | 4.1928 | OK |
 | fig6 | N = 20: smallest ratio | 0.34 | 0.33522 | OK |
 | fig7 | chain-like spectrum exponent k | 1.90 | 1.899 | OK |
 | fig7 | uncertainty of k | 0.02 | 0.024839 | OK |

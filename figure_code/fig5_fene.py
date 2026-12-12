@@ -111,7 +111,8 @@ def check(d):
     ck.add('FENE-P overestimates N1 at Wi = 3 (31%)', '0.31', d['N1_overestimate']['3.0'])
     ck.add('FENE-P overestimates N1 at Wi = 100 (53%)', '0.53', d['N1_overestimate']['100.0'])
     e = np.array(d['ext_fenep_vs_fene'])
-    ck.add('FENE-P vs FENE planar viscosity for eps lambda >= 1.3: below 5% (|difference| - 0.025 within 0.025)', '0.025', max(abs(e[e[:, 0] >= 1.29, 1])), tol=0.025)
+    ck.at_most('FENE-P vs FENE planar viscosity for eps lambda >= 1.3 (all BD rates from 1.288, Wi = 10, upwards): below 5%', '0.05',
+               max(abs(e[e[:, 0] >= 1.28, 1])))
     ck.add('FENE-P vs FENE planar viscosity: up to 60% near the transition', '0.6', max(abs(e[:, 1])), tol=0.05)
     return ck.save()
 

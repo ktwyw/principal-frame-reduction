@@ -140,8 +140,8 @@ def check(rows, curves):
     ck.add('N = 50: ratio at eps_eff taubar ~ 2', '0.25', np.interp(np.log(2.0), np.log(c50['eeff'] * c50['taubar']), rr), tol=0.03)
     ck.add('N = 50: ratio at the highest rate, constant-volume data', '0.17', rr[-1])
     ck.add('N = 50: ratio at the highest rate, constant-normal-pressure data', '0.24', (c50['comp'] / c50['trueP'])[-1])
-    ck.add('abstract: factor four to six (1/ratio, constant volume)', '6', 1 / rr[-1], tol=0.5)
-    ck.add('abstract: factor four to six (1/ratio, constant P_zz)', '4', 1 / (c50['comp'] / c50['trueP'])[-1], tol=0.5)
+    ck.add('abstract: three to six times below; N = 50, constant volume (1/ratio)', '6', 1 / rr[-1], tol=0.5)
+    ck.add('N = 50, constant P_zz (1/ratio)', '4', 1 / (c50['comp'] / c50['trueP'])[-1], tol=0.5)
     ck.add('N = 20: smallest ratio', '0.34', (c20['comp'] / c20['trueV']).min())
     return ck.save()
 

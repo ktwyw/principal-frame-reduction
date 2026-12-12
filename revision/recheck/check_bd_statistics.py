@@ -1,6 +1,6 @@
 """Independent check of the Brownian-dynamics statistics quoted in Sec. VI, Table V and Sec. S7 of the supplementary material, from ../bd_uncertainty.json:
 means and standard errors over the 4 runs, relative standard errors (replica and blocking), the inflation factor of the
-blocking analysis, the bound 'at most 0.25%' for Wi >= 2, and the deficit at Wi = 1 relative to the Hookean check (0.7%).
+blocking analysis, the bound 'at most 0.25%' for Wi >= 2, and the deficit at Wi = 1 relative to the Hookean check (about 0.8%).
 Also recomputes eps_eff and eta_[P1] of every row of Table V from the tabulated eta and N1."""
 import json, os
 import numpy as np

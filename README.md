@@ -4,7 +4,7 @@ This repository holds the code and data for
 
 > Y. Wang, *Principal-frame reduction of steady viscoelastic flows: generalizing the equivalence of shear and planar extension*, submitted to the Journal of Rheology (2026).
 
-Release `v1.0.0` (October 2026) matches the submitted version; release `v1.1.0` (December 2026) matches the revised version.
+Release `v1.0.0` (October 2026) matches the submitted version; release `v1.1.0` (December 2026) matches the revised version. Release `v1.1.1` makes small corrections to code, checks and documentation; no figure, table or quoted number changes (see the end of `revision/README.md`).
 
 The paper builds on the composite proposed by N. King and G. H. McKinley, Phys. Rev. Lett. **137**, 144003 (2026). Their composite projects steady-shear data onto the principal axes of the stress to estimate the planar extensional viscosity.
 
@@ -14,7 +14,7 @@ The repository contains:
 - the symbolic and numerical checks behind every derivation;
 - two independent re-derivations of the analytical results.
 
-**Revised version (November-December 2026).** The scripts and data added for the revised version are in `revision/`; see `revision/README.md`, which also lists the corrections made in December 2026 after an independent audit of this repository (one cutoff for the normal-stress data of the polyisobutylene solution, multimode fits without clipping, an exact initial condition in `derivations/oq_bound.py`, and consistent colours in the figures). A further independent re-check of the derivations and principal numbers, with separately written code, is in `revision/recheck/` (run `revision/recheck/run_all.sh`; log in `revision/recheck/recheck_log.txt`).
+**Revised version (November-December 2026).** The scripts and data added for the revised version are in `revision/`; see `revision/README.md`, which also lists the corrections made in December 2026 (one cutoff for the normal-stress data of the polyisobutylene solution, multimode fits without clipping, an exact initial condition in `derivations/oq_bound.py`, and consistent colours in the figures). A further independent re-check of the derivations and principal numbers, with separately written code, is in `revision/recheck/` (run `revision/recheck/run_all.sh`; log in `revision/recheck/recheck_log.txt`).
 
 ## Quick start
 
@@ -42,7 +42,7 @@ The Brownian dynamics behind Fig. 5 and Tables V-VI are stored, not re-run, by d
 `python3 figure_code/fene_bd.py run figure_code/data/fene_bd_records.json` (Fig. 5, Table V; a few core-hours) and
 `python3 tables/fene_bd3.py` (Table VI, about 30 min) regenerate them. All runs are seeded.
 
-The code was tested with Python 3.13, numpy 2.5, scipy 1.18, sympy 1.14, mpmath 1.3, matplotlib 3.11 and openpyxl 3.1. Any reasonably recent versions should work.
+The code was tested with Python 3.13, numpy 2.5, scipy 1.18, sympy 1.14, mpmath 1.3, matplotlib 3.11 and openpyxl 3.1. NumPy 2.0 or later is required; Pillow is needed for the highlight image and the digitization script.
 
 ## Layout
 
@@ -51,6 +51,7 @@ The code was tested with Python 3.13, numpy 2.5, scipy 1.18, sympy 1.14, mpmath 
 | `figure_code/` | Self-contained, documented code for Figs. 1–7. Includes `common.py` (constitutive models, steady-state solver, composite, multimode functions, K-BKZ quadrature) and `fene_bd.py` (Brownian dynamics of FENE dumbbells). `data/` holds the numbers behind each figure, `figures/` the vector PDFs, and `CHECKS.md` the verification report. See `figure_code/README.md`. |
 | `tables/` | Code and data for Tables 1–6. `output/` is regenerated; `manuscript/` holds the tables as typeset in the paper, for comparison. |
 | `derivations/` | Symbolic (sympy) and numerical checks of the analytical results. See `derivations/README.md` for the map to the equations of the paper. |
+| `revision/` | Scripts and data added for the revised version, and an independent re-check of the derivations and principal numbers (`recheck/`). See `revision/README.md`. |
 | `verification/` | Two independent re-derivations, written from the manuscript text alone without access to the code in the other folders. |
 | `data/external/pib/` | Third-party rheological data for the polyisobutylene solution, CC BY 4.0. |
 | `data/nemd/` | Raw output of the digitization of published molecular dynamics figures, and the digitization script. |

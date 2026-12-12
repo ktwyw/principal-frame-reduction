@@ -23,7 +23,7 @@ def main():
     xlsx = next((a for a in sys.argv[1:] if a.endswith('.xlsx')), None)
     subprocess.run([sys.executable, os.path.join(HERE, 'common.py')], check=True)        # self-test of the model library
     for s in SCRIPTS:
-        args = [sys.executable, '-I', os.path.join(HERE, s)] if s == 'fig7_pib.py' else [sys.executable, os.path.join(HERE, s)]
+        args = [sys.executable, os.path.join(HERE, s)]
         if plot_only:
             args.append('--plot')
         elif s == 'fig7_pib.py':

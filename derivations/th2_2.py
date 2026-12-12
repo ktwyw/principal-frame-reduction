@@ -1,7 +1,7 @@
 """Realizability lemma (Sec. III C): at a fixed principal state on the planar-extension curve (Giesekus, alpha = 0.2,
 d1*tau = 0.8) any off-diagonal rate h can be imposed by a suitable vorticity, and that state is reached from rest.
 Writes theory2_2.json. (The protocol series and the K-BKZ O(eps^4) results are in th2_3.py, th2_4.py and th2_5.py.)"""
-import numpy as np, sympy as sp, json
+import numpy as np, json
 from scipy.optimize import fsolve
 from lib import *
 out = {'model': 'Giesekus alpha=0.2', 'd1_tau': 0.8}
